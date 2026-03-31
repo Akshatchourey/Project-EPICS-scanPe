@@ -11,7 +11,12 @@ const app = express();
 
 app.use(
 	cors({
-		origin: env.CORS_ORIGIN,
+		origin: [
+			env.CORS_ORIGIN,
+			"http://localhost:8081",
+			"http://localhost:3000",
+			"http://172.25.253.172:3000",
+		],
 		methods: ["GET", "POST", "OPTIONS"],
 		allowedHeaders: ["Content-Type", "Authorization"],
 		credentials: true,
@@ -130,6 +135,6 @@ app.get("/", (_req, res) => {
 	res.status(200).send("OK");
 });
 
-app.listen(3000, () => {
-	console.log("Server is running on http://localhost:3000");
+app.listen(3000, "0.0.0.0", () => {
+	console.log("Server is running on http://0.0.0.0:3000");
 });
