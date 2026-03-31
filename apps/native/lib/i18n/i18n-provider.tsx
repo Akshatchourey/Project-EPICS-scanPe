@@ -24,7 +24,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
 	useEffect(() => {
 		loadSavedLanguage();
-	}, []);
+	}, [loadSavedLanguage]);
 
 	const loadSavedLanguage = async () => {
 		try {

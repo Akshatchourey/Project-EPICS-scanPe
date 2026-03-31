@@ -7,6 +7,8 @@ import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express from "express";
 
+import transactionRouter from "./routes/transactions";
+
 const app = express();
 
 app.use(
@@ -17,7 +19,7 @@ app.use(
 			"http://localhost:3000",
 			"http://172.25.253.172:3000",
 		],
-		methods: ["GET", "POST", "OPTIONS"],
+		methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
 		allowedHeaders: ["Content-Type", "Authorization"],
 		credentials: true,
 	}),
@@ -26,6 +28,9 @@ app.use(
 app.all("/api/auth{/*path}", toNodeHandler(auth));
 
 app.use(express.json());
+
+// Transaction API routes
+app.use("/transactions", transactionRouter);
 
 // System prompt for scanPe support assistant
 const SYSTEM_PROMPT = `You are a helpful support assistant for scanPe, a mobile budgeting and QR payment app.

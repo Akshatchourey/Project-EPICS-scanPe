@@ -1,7 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import { fetch as expoFetch } from "expo/fetch";
 import { router } from "expo-router";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
 	ActivityIndicator,
 	Alert,

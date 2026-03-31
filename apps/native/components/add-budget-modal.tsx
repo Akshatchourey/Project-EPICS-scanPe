@@ -1,5 +1,5 @@
 import { Feather } from "@expo/vector-icons";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
 	Modal,
 	ScrollView,
@@ -224,7 +224,7 @@ export function AddBudgetModal({
 								<Text
 									className={`pl-4 font-semibold text-lg ${isDark ? "text-white" : "text-gray-900"}`}
 								>
-									$
+									₹
 								</Text>
 								<TextInput
 									value={limit}

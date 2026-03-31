@@ -63,7 +63,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 					? "system"
 					: "light";
 		await setTheme(nextTheme);
-	}, [themePreference]);
+	}, [themePreference, setTheme]);
 
 	if (isLoading) {
 		return null;

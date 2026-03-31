@@ -1,4 +1,3 @@
-import React from "react";
 import { Pressable, Text, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 
@@ -106,7 +105,7 @@ export function BudgetChart({
 							color: isDark ? "#F3F4F6" : "#111827",
 						}}
 					>
-						${remaining.toLocaleString()}
+						₹{remaining.toLocaleString()}
 					</Text>
 					<Text
 						style={{
@@ -114,7 +113,7 @@ export function BudgetChart({
 							color: isDark ? "#9CA3AF" : "#6B7280",
 						}}
 					>
-						${spent.toLocaleString()} {t("home.spent")}
+						₹{spent.toLocaleString()} {t("home.spent")}
 					</Text>
 				</View>
 			</View>

@@ -1,5 +1,5 @@
 import { Feather } from "@expo/vector-icons";
-import React, { useState } from "react";
+import { useState } from "react";
 import {
 	Alert,
 	Modal,
@@ -17,7 +17,6 @@ import {
 	useDeleteCategory,
 } from "@/lib/api/categories";
 import { useI18n } from "@/lib/i18n/i18n-provider";
-import { useColorScheme } from "@/lib/theme-provider";
 import type { Category } from "@/types/category";
 
 interface CategorySelectorProps {

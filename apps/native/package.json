@@ -26,6 +26,7 @@
 		"better-auth": "catalog:",
 		"dotenv": "catalog:",
 		"expo": "^54.0.1",
+		"expo-camera": "^55.0.11",
 		"expo-constants": "~18.0.8",
 		"expo-crypto": "~15.0.6",
 		"expo-image": "~3.0.11",

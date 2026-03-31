@@ -1,5 +1,4 @@
 import { Feather } from "@expo/vector-icons";
-import React from "react";
 import { Modal, Text, TouchableOpacity, View } from "react-native";
 
 import { useI18n } from "@/lib/i18n/i18n-provider";

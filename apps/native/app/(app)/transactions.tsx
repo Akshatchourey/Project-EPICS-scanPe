@@ -1,8 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-	FlatList,
 	ScrollView,
 	Text,
 	TextInput,
@@ -156,7 +155,7 @@ export default function TransactionsScreen() {
 	const isDark = colorScheme === "dark";
 	const { t } = useI18n();
 	const [searchQuery, setSearchQuery] = useState("");
-	const [filter, setFilter] = useState<"all" | "income" | "expense">("all");
+	const [_filter, _setFilter] = useState<"all" | "income" | "expense">("all");
 
 	// Calculate totals
 	const totalSpent = allTransactions.reduce((sum, t) => sum + t.amount, 0);
@@ -262,7 +261,7 @@ export default function TransactionsScreen() {
 								isDark ? "text-white" : "text-gray-900"
 							}`}
 						>
-							${totalSpent.toFixed(2)}
+							₹{totalSpent.toFixed(2)}
 						</Text>
 						<Text
 							className={`mt-1 text-sm ${

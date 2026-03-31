@@ -1,5 +1,4 @@
 import { Feather } from "@expo/vector-icons";
-import React from "react";
 import { Text, View } from "react-native";
 
 import { useI18n } from "@/lib/i18n/i18n-provider";
@@ -79,7 +78,7 @@ export function TransactionItem({ transaction, isDark }: TransactionItemProps) {
 			<Text
 				className={`font-semibold ${isDark ? "text-white" : "text-gray-900"}`}
 			>
-				-${transaction.amount.toFixed(2)}
+				-₹{transaction.amount.toFixed(2)}
 			</Text>
 		</View>
 	);

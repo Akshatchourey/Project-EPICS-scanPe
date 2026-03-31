@@ -1,7 +1,6 @@
-import { Feather } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import { useState } from "react";
 import {
 	FlatList,
 	ScrollView,
@@ -15,6 +14,7 @@ import { Container } from "@/components/container";
 import { SpendingAlert } from "@/components/spending-alert";
 import { TransactionItem } from "@/components/transaction-item";
 import { authClient } from "@/lib/auth-client";
+import { useBudget } from "@/lib/budget-context";
 import { useI18n } from "@/lib/i18n/i18n-provider";
 import { useColorScheme } from "@/lib/theme-provider";
 import { DEFAULT_AVATAR } from "./profile";
@@ -84,11 +84,20 @@ export default function Home() {
 	const userName = session?.user?.name || "User";
 	const userImage = session?.user?.image || DEFAULT_AVATAR;
 
-	// Mock budget data - updated with yearly
+	// Use shared budget data from context
+	const {
+		dailyBudget,
+		monthlyBudget,
+		yearlyBudget,
+		dailySpent,
+		monthlySpent,
+		yearlySpent,
+	} = useBudget();
+
 	const budgetData = {
-		daily: { spent: 68, total: 100 },
-		monthly: { spent: 1200, total: 2000 },
-		yearly: { spent: 8500, total: 24000 },
+		daily: { spent: dailySpent, total: dailyBudget },
+		monthly: { spent: monthlySpent, total: monthlyBudget },
+		yearly: { spent: yearlySpent, total: yearlyBudget },
 	};
 
 	const currentBudget = budgetData[period];

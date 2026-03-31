@@ -6,6 +6,7 @@ import {
 	ThemeProvider as NavigationThemeProvider,
 	type Theme,
 } from "@react-navigation/native";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useRef } from "react";
@@ -72,12 +73,16 @@ function RootLayoutNav() {
 	);
 }
 
+const queryClient = new QueryClient();
+
 export default function RootLayout() {
 	return (
-		<I18nProvider>
-			<ThemeProvider>
-				<RootLayoutNav />
-			</ThemeProvider>
-		</I18nProvider>
+		<QueryClientProvider client={queryClient}>
+			<I18nProvider>
+				<ThemeProvider>
+					<RootLayoutNav />
+				</ThemeProvider>
+			</I18nProvider>
+		</QueryClientProvider>
 	);
 }
